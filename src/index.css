@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 228 29% 7%;
+    --foreground: 0 0% 100%;
+    --card: 240 7% 7%;
+    --card-foreground: 0 0% 100%;
+    --popover: 228 29% 7%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 24 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    --primary-dark: 16 100% 38%;
+    --secondary: 232 24% 13%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 232 24% 16%;
+    --muted-foreground: 230 10% 55%;
+    --accent: 24 100% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 24 100% 50% / 0.15;
+    --input: 232 24% 18%;
+    --ring: 24 100% 50%;
+    --radius: 1rem;
+    --success: 142 76% 36%;
+    --warning: 38 92% 50%;
+    --sidebar-background: 228 29% 7%;
+    --sidebar-foreground: 230 10% 55%;
+    --sidebar-primary: 24 100% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 232 24% 13%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 24 100% 50% / 0.1;
+    --sidebar-ring: 24 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 102, 0, 0.15);
+    border-radius: 16px;
+  }
+
+  .glass-hover:hover {
+    border-color: rgba(255, 102, 0, 0.4);
+  }
+
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+    rgba(255, 102, 0, 0.06) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 6s ease-in-out infinite;
+    pointer-events: none;
+    border-radius: inherit;
+  }
+
+  .gradient-primary {
+    background: linear-gradient(135deg, #FF6600, #C23B00);
+  }
+
+  .gradient-primary-text {
+    background: linear-gradient(135deg, #FF6600, #C23B00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glow-success {
+    box-shadow: 0 0 12px rgba(34, 197, 94, 0.4);
+  }
+
+  .glow-danger {
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.4);
+  }
+
+  .glow-primary {
+    box-shadow: 0 0 20px rgba(255, 102, 0, 0.3);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes jello-horizontal {
+  0%   { transform: scale3d(1, 1, 1); }
+  30%  { transform: scale3d(1.25, 0.75, 1); }
+  40%  { transform: scale3d(0.75, 1.25, 1); }
+  50%  { transform: scale3d(1.15, 0.85, 1); }
+  65%  { transform: scale3d(0.95, 1.05, 1); }
+  75%  { transform: scale3d(1.05, 0.95, 1); }
+  100% { transform: scale3d(1, 1, 1); }
+}
+
+.jello-horizontal {
+  animation: jello-horizontal 0.9s linear both;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(228, 29%, 7%);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 102, 0, 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 102, 0, 0.5);
+}
